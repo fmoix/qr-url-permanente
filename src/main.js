@@ -74,6 +74,7 @@ async function generateQr() {
 
   try {
     await QRCode.toCanvas(canvas, normalizedUrl, qrOptions);
+    canvas.removeAttribute('style');
     qrState.normalizedUrl = normalizedUrl;
     qrState.svgMarkup = await QRCode.toString(normalizedUrl, {
       ...qrOptions,
