@@ -43,7 +43,13 @@ npm run preview
 
 El proyecto incluye un workflow en `.github/workflows/deploy.yml`. Cada push a `main` instala dependencias, ejecuta `npm run build` y publica `dist/` en GitHub Pages.
 
-Para desplegar:
+En el repositorio de GitHub, configurá Pages con `Source: GitHub Actions` desde `Settings > Pages`. También se puede hacer con GitHub CLI:
+
+```bash
+gh api --method POST repos/OWNER/REPO/pages -f build_type=workflow
+```
+
+Luego, para desplegar:
 
 ```bash
 git add .
