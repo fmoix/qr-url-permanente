@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generador estático de códigos QR permanentes para URLs. Sin backend, redirecciones ni vencimientos."
+    />
+    <title>QR permanente para URLs</title>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Generador estático</p>
+        <h1 id="page-title">QR permanente para URLs</h1>
+        <p class="intro-copy">
+          El QR generado codifica directamente tu URL. No usa redirecciones ni vencimientos.
+        </p>
+      </section>
+
+      <section class="tool-layout" aria-label="Herramienta generadora de QR">
+        <form class="generator-panel" id="qr-form" novalidate>
+          <label for="url-input">URL</label>
+          <div class="input-row">
+            <input
+              id="url-input"
+              name="url"
+              type="text"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://tusitio.com"
+              aria-describedby="url-error generated-url"
+            />
+            <button class="primary-button" type="submit">Generar QR</button>
+          </div>
+          <p class="error-message" id="url-error" role="alert" aria-live="polite"></p>
+          <p class="generated-url" id="generated-url" aria-live="polite"></p>
+        </form>
+
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <div class="preview-header">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2 id="preview-title">Código QR</h2>
+            </div>
+            <span class="status-pill" id="status-pill">Pendiente</span>
+          </div>
+
+          <div class="qr-preview" id="qr-preview">
+            <canvas id="qr-canvas" width="1024" height="1024" aria-label="Previsualización del código QR"></canvas>
+            <p class="empty-state" id="empty-state">Ingresá una URL válida para generar el QR.</p>
+          </div>
+
+          <div class="download-grid" aria-label="Descargar QR">
+            <button class="secondary-button" type="button" data-format="png" disabled>PNG</button>
+            <button class="secondary-button" type="button" data-format="jpg" disabled>JPG</button>
+            <button class="secondary-button" type="button" data-format="webp" disabled>WEBP</button>
+            <button class="secondary-button" type="button" data-format="svg" disabled>SVG</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
